@@ -151,7 +151,7 @@ body {
   height: 1.5px;
   background-color: #fd7f09;
   width: 200px; /* tăng chiều dài tùy ý */
-  margin: 30px 10px 0 10px; /* Top 10px để đẩy xuống dưới */
+  margin: 80px 10px 0 10px; /* Top 10px để đẩy xuống dưới */
   vertical-align: middle;
 }
 

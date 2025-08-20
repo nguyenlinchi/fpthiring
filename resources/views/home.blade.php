@@ -30,98 +30,52 @@
 
 <div class="job-section">
 <h1 class="job-title">Cơ hội nghề nghiệp</h1>
-  <div class="job-list">    
-    <div class="job-card">
-      <h5>Kỹ thuật viên (Đức Hòa, Cần Giuộc - Long An) <span class="job-icon">⚡</span></h5>
-      <small class="text-muted">Toàn thời gian | Long An</small><br>
-      <span class="job-deadline">Thời hạn: 31/08/2025</span>
-      <span class="divider"></span>
-      <div class="job-footer">
-        <span class="job-salary">8 - 15 triệu</span>
-        <button class="apply-btn">Ứng tuyển</button>
-      </div>
-    </div>
+  <div class="job-list">
+        @forelse($jobs as $job)
+            <div class="job-card mb-3 p-3 border rounded shadow-sm">
+                <h5>
+                    <a href="{{ route('jobs.show', $job->id) }}" class="text-decoration-none">
+                    {{ $job->title }}
+                </a>
+                <span class="job-icon">⚡</span>
+                </h5>
 
-    <div class="job-card">
-      <h5>Nhân viên Kinh doanh dịch vụ Viễn thông (Hà Nội) <span class="job-icon">⚡</span></h5>
-      <small class="text-muted">Toàn thời gian | Hà Nội</small><br>
-      <span class="job-deadline">Thời hạn: 31/08/2025</span>
-            <span class="divider"></span>
-      <div class="job-footer">
-        <span class="job-salary">8 - 25 triệu</span>
-        <button class="apply-btn">Ứng tuyển</button>
-      </div>
-    </div>
+                <small class="text-muted">
+                    Thời vụ | {{ $job->location }}
+                </small><br>
 
-    <div class="job-card">
-      <h5>Nhân viên kỹ thuật triển khai và bảo trì mạng <span class="job-icon">⚡</span></h5>
-      <small class="text-muted">Toàn thời gian | Hà Nội</small><br>
-      <span class="job-deadline">Thời hạn: 31/08/2025</span>
-            <span class="divider"></span>
-      <div class="job-footer">
-        <span class="job-salary">8 - 15 triệu</span>
-        <button class="apply-btn">Ứng tuyển</button>
-      </div>
-    </div>
+                <span class="job-deadline">
+                    Thời hạn: {{ \Carbon\Carbon::parse($job->deadline)->format('d/m/Y') }}
+                </span>
 
-    <div class="job-card">
-      <h5>Kỹ thuật viên Điều hành (Vũng Tàu) <span class="job-icon">⚡</span></h5>
-      <small class="text-muted">Toàn thời gian | Vũng Tàu</small><br>
-      <span class="job-deadline">Thời hạn: 15/09/2025</span>
-            <span class="divider"></span>
-      <div class="job-footer">
-        <span class="job-salary">Lương thỏa thuận</span>
-        <button class="apply-btn">Ứng tuyển</button>
-      </div>
-    </div>
+                <span class="divider "></span>
 
-  </div>
-   <div class="job-list">    
-    <div class="job-card">
-      <h5>Kỹ thuật viên (Đức Hòa, Cần Giuộc - Long An) <span class="job-icon">⚡</span></h5>
-      <small class="text-muted">Toàn thời gian | Long An</small><br>
-      <span class="job-deadline">Thời hạn: 31/08/2025</span>
-      <span class="divider"></span>
-      <div class="job-footer">
-        <span class="job-salary">8 - 15 triệu</span>
-        <button class="apply-btn">Ứng tuyển</button>
-      </div>
-    </div>
+                <div class="job-footer d-flex justify-content-between align-items-center">
+                    <span class="job-salary">
+                        @if($job->salary)
+                            {{ $job->salary }}
+                        @else
+                            Lương thỏa thuận
+                        @endif
+                    </span>
 
-    <div class="job-card">
-      <h5>Nhân viên Kinh doanh dịch vụ Viễn thông (Hà Nội) <span class="job-icon">⚡</span></h5>
-      <small class="text-muted">Toàn thời gian | Hà Nội</small><br>
-      <span class="job-deadline">Thời hạn: 31/08/2025</span>
-            <span class="divider"></span>
-      <div class="job-footer">
-        <span class="job-salary">8 - 25 triệu</span>
-        <button class="apply-btn">Ứng tuyển</button>
-      </div>
+                     @auth
+        <!-- Nếu đã đăng nhập -->
+        <a href="{{ route('profile.apply', $job->id) }}" class="btn btn-primary apply-btn">
+            Ứng tuyển
+        </a>
+    @else
+        <!-- Nếu chưa đăng nhập -->
+        <a href="{{ route('login') }}" class="btn btn-primary apply-btn">
+            Đăng nhập để ứng tuyển
+        </a>
+    @endauth
+                </div>
+            </div>
+        @empty
+            <p class="text-muted">Chưa có công việc nào.</p>
+        @endforelse
     </div>
-
-    <div class="job-card">
-      <h5>Nhân viên kỹ thuật triển khai và bảo trì mạng <span class="job-icon">⚡</span></h5>
-      <small class="text-muted">Toàn thời gian | Hà Nội</small><br>
-      <span class="job-deadline">Thời hạn: 31/08/2025</span>
-            <span class="divider"></span>
-      <div class="job-footer">
-        <span class="job-salary">8 - 15 triệu</span>
-        <button class="apply-btn">Ứng tuyển</button>
-      </div>
-    </div>
-
-    <div class="job-card">
-      <h5>Kỹ thuật viên Điều hành (Vũng Tàu) <span class="job-icon">⚡</span></h5>
-      <small class="text-muted">Toàn thời gian | Vũng Tàu</small><br>
-      <span class="job-deadline">Thời hạn: 15/09/2025</span>
-            <span class="divider"></span>
-      <div class="job-footer">
-        <span class="job-salary">Lương thỏa thuận</span>
-        <button class="apply-btn">Ứng tuyển</button>
-      </div>
-    </div>
-
-  </div>
 </div>
 <section class="features-section">
   <h2 class="features-title">Lựa chọn FPT </h2>
