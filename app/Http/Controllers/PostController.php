@@ -73,7 +73,7 @@ class PostController extends Controller
             'salary' => 'nullable|numeric',
             'location' => 'required|string|max:255',
             'experience_required' => 'nullable|string|max:255',
-            'industry' => 'nullable|string|max:255',
+            'industry' => 'nullable|string',
             'quantity' => 'required|integer|min:1',
             'description' => 'required|string',
             'benefits' => 'nullable|string',

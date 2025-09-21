@@ -32,4 +32,8 @@ class Post extends Model {
     public function category() {
         return $this->belongsTo(JobCategory::class, 'job_category_id');
     }
+    public function comments()
+    {
+        return $this->hasMany(Comment::class);
+    }
 }

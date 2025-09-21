@@ -1,0 +1,159 @@
+/* Container chính */
+.applications-container {
+    padding: 20px;
+    background-color: #ffffff;
+    min-height: 80vh;
+}
+
+/* Tiêu đề */
+.applications-container h2 {
+    margin-bottom: 20px;
+    color: #333;
+    font-size: 24px;
+}
+
+/* Form tìm kiếm */
+.search-form {
+    margin-bottom: 20px;
+}
+.search-form input[type="text"] {
+    padding: 6px 10px;
+    width: 250px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+.search-form button {
+    padding: 6px 12px;
+    border: none;
+    background-color: #4CAF50;
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+}
+.search-form button:hover {
+    background-color: #45a049;
+}
+
+/* Bảng hồ sơ */
+.applications-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.applications-table th, .applications-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.applications-table th {
+    background-color: #f2f2f2;
+    color: #333;
+}
+
+.applications-table tr:hover {
+    background-color: #f1f1f1;
+}
+
+/* Avatar */
+.applications-table .avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* Hành động (select duyệt/từ chối + link chi tiết) */
+.applications-table select {
+    padding: 5px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+}
+.applications-table a {
+    text-decoration: none;
+    color: #007bff;
+    margin-right: 10px;
+}
+.applications-table a:hover {
+    text-decoration: underline;
+}
+
+/* Phân trang */
+.pagination {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+}
+.pagination a, .pagination span {
+    color: #007bff;
+    padding: 6px 12px;
+    margin: 0 3px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    text-decoration: none;
+}
+.pagination .active span {
+    background-color: #007bff;
+    color: #fff;
+    border-color: #007bff;
+}
+.pagination a:hover {
+    background-color: #f2f2f2;
+}
+.application-detail-card {
+    display: flex;
+    flex-wrap: wrap;
+    background-color: #fff;
+    padding: 20px;
+    margin-top: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border-radius: 8px;
+}
+
+.avatar-section {
+    flex: 0 0 150px;
+    margin-right: 20px;
+}
+
+.avatar-section .avatar {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ccc;
+}
+
+.info-section {
+    flex: 1;
+}
+
+.info-section p {
+    font-size: 16px;
+    margin: 6px 0;
+}
+
+.info-section select {
+    padding: 5px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+.btn-back {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 6px 12px;
+    background-color: #007bff;
+    color: #fff;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.btn-back:hover {
+    background-color: #0056b3;
+}
+

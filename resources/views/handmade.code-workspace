@@ -1,0 +1,43 @@
+{
+	"folders": [
+		{
+			"path": "../../../handmade"
+		},
+		{
+			"path": "../../../begin"
+		},
+		{
+			"path": "../../../lab14"
+		},
+		{
+			"path": "../../../bandohandmade"
+		},
+		{
+			"path": "../../../handmadeda"
+		},
+		{
+			"path": "../../../DACShandmade"
+		},
+		{
+			"path": "../../../NguyenThiLinhChi_23IT.B018"
+		},
+		{
+			"path": "../../../DACS2Handmade"
+		},
+		{
+			"path": "../../../testapi"
+		},
+		{
+			"path": "../../../../../Windows/System32/admin-dashboard"
+		},
+		{
+			"path": "../../../../../Users/ADMIN/admin-dashboard"
+		},
+		{
+			"path": "../.."
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "begin"
+	}
+}

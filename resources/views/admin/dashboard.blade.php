@@ -11,8 +11,8 @@
 
     <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-
+    <link rel="stylesheet" href="{{ asset('dashboard/applications.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
     <style>
         /* CSS tùy chỉnh viết trực tiếp vào đây */
@@ -42,24 +42,27 @@
             <span>Đăng bài</span>
         </a>
          </li>
-        <li class="{{ request()->is('admin/order*') ? 'active' : '' }}">
-            <a href="./admin/order">
+        <li class="{{ request()->is('admin/applications*') ? 'active' : '' }}">
+            <a href="{{ route('admin.applications') }}">
                 <i class="fa-solid fa-bag-shopping"></i>
                 <span>Quản lý hồ sơ ứng tuyển</span>
             </a>
         </li>
-        <li class="{{ request()->is('admin/product*') ? 'active' : '' }}">
-            <a href="./admin/product">
-                <i class="fa-solid fa-cube"></i>
-                <span>Quản lý số lượng công việc</span>
+
+        <li class="{{ request()->routeIs('admin.news.*') ? 'active' : '' }}">
+            <a href="{{ route('admin.news.index') }}">
+                <i class="fa-solid fa-newspaper"></i>
+                <span>Quản lý tin tức</span>
             </a>
         </li>
-        <li class="{{ request()->is('admin/category*') ? 'active' : '' }}">
-            <a href="./admin/category">
-                <i class="fa-solid fa-th-list"></i>
+
+        <li class="{{ request()->is('admin/comments*') ? 'active' : '' }}">
+            <a href="{{ route('admin.comments.index') }}">
+                <i class="fa-solid fa-comments"></i>
                 <span>Quản lý bình luận</span>
             </a>
         </li>
+
 
             <ul class="side-menu">
              <li>
@@ -69,10 +72,11 @@
                     </a>
                 </li>
                 <li>
-                    <a href="./account/logout"><i class="fa-solid fa-right-from-bracket" style="color: red;"></i>
-
+                    <a href="{{ route('logout') }}">
+                        <i class="fa-solid fa-right-from-bracket" style="color: red;"></i>
                         <span style="color: red;">Đăng xuất</span>
                     </a>
+
                 </li>
             </ul>
             

@@ -1,62 +1,65 @@
-<footer class="footer">
-  <div class="footer-top">
-    <div class="footer-logo">
-      <img src="https://res.cloudinary.com/dumvx2lsj/image/upload/v1754274553/FPT_logo_2010.svg_joiycj.png" alt="FPT Telecom" height="50">
-    </div>
-    <div class="footer-info">
-      <h4>Trung tâm Thu hút Nguồn nhân lực</h4>
-      <p>FPT Tower, số 10 Phạm Văn Bạch, Cầu Giấy, Hà Nội</p>
-      <p>FPT Tân Thuận, KCX Tân Thuận, Quận 7, TP. Hồ Chí Minh</p>
-      <p>ftelhr.tuyendung@fpt.com</p>
-      <p>028 7300 2222</p>
-    </div>
-    <div class="footer-links">
-      <div>
-        <h4>Về chúng tôi</h4>
-        <ul>
-          <li><a href="#">Giới thiệu công ty</a></li>
-          <li><a href="#">Tham quan văn phòng</a></li>
-          <li><a href="#">Thông tin liên hệ</a></li>
-          <li><a href="#">Câu hỏi thường gặp</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Life at FTEL</h4>
-        <ul>
-          <li><a href="#">Hoạt động</a></li>
-          <li><a href="#">Văn hoá đặc sắc</a></li>
-          <li><a href="#">Phát triển sự nghiệp</a></li>
-          <li><a href="#">Phúc lợi</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Tin tức & Sự kiện</h4>
-        <ul>
-          <li><a href="#">Tin tức</a></li>
-          <li><a href="#">Sự kiện</a></li>
-        </ul>
-      </div>
-    </div>
-  </div>
+<div class="main-content">
+        <div class="company-info">
+            <img src="https://res.cloudinary.com/dumvx2lsj/image/upload/v1754274553/FPT_logo_2010.svg_joiycj.png" 
+                alt="FPT Logo" class="company-logo">
 
-  <div class="footer-bottom">
-    <div class="footer-social">
-      <h4>Theo dõi các kênh chính thức của FPT Telecom</h4>
-      <div class="social-icons">
-        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook" /></a>
-        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png" alt="YouTube" /></a>
-        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/174/174855.png" alt="Instagram" /></a>
-        <a href="#"><img src="https://cdn-icons-png.flaticon.com/512/906/906377.png" alt="Zalo" /></a>
-      </div>
-    </div>
-    <div class="footer-contact">
-      <h4>Hỗ trợ Khách hàng</h4>
-      <p>hotrokhachhang@fpt.com</p>
-      <p><strong>Hotline:</strong> 1900 6600</p>
-    </div>
-  </div>
+            <h1>
+                Công ty TNHH FPT SOFTWARE <br>
+                <span class="sub-text">Ban nhân sự</span>
+            </h1>
+        </div>
 
-  <div class="footer-copy">
-    <p>Copyright © 2015. Official Website Tuyển dụng của Công ty Cổ phần Viễn thông FPT (FPT Telecom).</p>
-  </div>
-</footer>
+        <div class="sections">
+            <div class="section">
+                <h2>Trung tâm Thu hút Ngôn nhân lực</h2>
+                <p>FPT Tower, số 10 Phạm Văn Bạch, Cầu Giấy, Hà Nội</p>
+                <p>FTT tân thuần, KCX Tân Thuận, Quận 7, TP. Hồ Chí Minh</p>
+                <p>ftelhr.tuyen@ftel.com</p>
+                <p>028 7300 2222</p>
+            </div>
+            <div class="section">
+                <h2>Về chúng tôi</h2>
+                <p>Giới thiệu công ty</p>
+                <p>Tham quan văn phòng</p>
+                <p>Thông tin liên hệ</p>
+                <p>Câu hỏi thường gặp</p>
+            </div>
+            <div class="section">
+                <h2>Việc làm</h2>
+                <p>Văn hóa đậm chất</p>
+                <p>Phát triển sự nghiệp</p>
+                <p>Phúc lợi</p>
+            </div>
+            <div class="section">
+                <h2>Tin tức & Sự kiện</h2>
+                <p>Tin tức</p>
+                <p>Sự kiện</p>
+            </div>
+        </div>
+        <div class="company-support-container">
+            <div class="company-support-item follow">
+                <p>Theo dõi các kênh chính thức của FPT</p>
+            </div>
+            <div class="company-support-item">
+                <h5>Hỗ trợ Khách hàng</h5>
+                <p>hotrokhachhang@fpt.com</p>
+            </div>
+            <div class="company-support-item">
+                <h5>Hotline</h5>
+                <p>1900 6600</p>
+            </div>
+            <div class="social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-zalo"></i></a>
+                </div>
+        </div>
+ 
+
+        <div class="footer-content">
+            <div class="footer-section">
+                <p>Copyright © 2025. Official Website Tuyển dụng của Công ty FPT (FPT Hiring).</p>
+            </div>
+        </div>
+   

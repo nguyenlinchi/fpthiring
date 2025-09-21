@@ -1,48 +1,24 @@
 .search-container {
-    max-width: 1200px; /* Giới hạn chiều rộng */
+    max-width: 1200px; 
     margin: auto;
     margin-top: 20px;
 }
 
+.job-search-section {
+    margin-top: -70px; 
+}
+
 .search-box {
-    background: white;
-    padding: 15px;
+    background: rgb(182, 214, 245);
+    padding: 20px; 
     border-radius: 12px;
-    display: flex;
-    gap: 10px;
-    align-items: center;
-    flex-wrap: wrap;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
 }
 
-.search-box select,
-.search-box input {
-    padding: 8px 12px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    min-width: 120px;
-    flex: 1;
-}
-
-.search-box button {
-    background-color: #2563eb;
-    color: white;
-    border: none;
-    padding: 8px 16px;
-    border-radius: 5px;
+.search-content {
     display: flex;
+    gap: 20px;
     align-items: center;
-    gap: 5px;
-    cursor: pointer;
-}
-
-.search-box button:hover {
-    background-color: #1e40af;
-}
-
-.search-box .icon {
-    height: 1rem;
-    width: 1rem;
 }
 
 .mascot-container {
@@ -50,19 +26,77 @@
 }
 
 .mascot-img {
-    height: 100px;
-}
-.popular-tags {
-    max-width: 900px;       
-    margin: 15px auto 0;    
-    padding: 10px 0;
-    text-align: left;
+    height: 150px; 
+    margin-left: 25px;
 }
 
-.popular-tags .tag {
-    display: inline-block;
-    margin: 5px 8px 0 0;
-    padding: 6px 12px;
+.search-fields {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px; 
+}
+
+.search-row {
+    display: flex;
+    flex-wrap: nowrap; 
+    gap: 20px; 
+    align-items: center;
+    justify-content: space-between; 
+}
+
+.search-row select,
+.search-row input {
+    padding: 10px 14px;
+    border: 1px solid #316a9b;
+    border-radius: 6px;
+    flex: 1;
+    min-width: 180px;
+}
+
+.search-row select:nth-child(1),
+.search-row select:nth-child(2),
+.search-row input[type="text"] {
+    flex-grow: 2;
+}
+
+.search-row button {
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    flex: 0 0 auto; 
+}
+
+.search-row button:hover {
+    background-color: #1e40af;
+}
+
+.btn-reset {
+    color: #6b7280;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 8px;
+    flex: 0 0 auto;
+}
+
+.btn-reset:hover {
+    text-decoration: underline;
+}
+
+.popular-tags-inside {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    border-top: 1px solid #eee;
+    padding-top: 12px;
+}
+
+.popular-tags-inside .tag {
+    padding: 6px 14px;
     background-color: #f3f4f6;
     border-radius: 20px;
     color: #2563eb;
@@ -71,10 +105,11 @@
     transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.popular-tags .tag:hover {
+.popular-tags-inside .tag:hover {
     background-color: #2563eb;
     color: white;
 }
+
 .job-page {
     background-color: #fff;
     padding: 20px 0;
@@ -113,6 +148,8 @@
     padding: 15px;
     border-radius: 8px;
     box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+     margin-bottom: 30px;
+     margin-right: 130px;
 }
 
 .job-title {
@@ -258,4 +295,18 @@
 .slogan-icon img {
     width: 100px !important;
     height: 100px !important;
+}
+.job-actions a {
+    text-decoration: none; 
+    display: inline-block;
+    padding: 10px 10px;
+    background-color: #43be09; 
+    color: #fff;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.job-actions a:hover {
+    background-color: #ee6f07; 
 }

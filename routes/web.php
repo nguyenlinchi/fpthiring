@@ -7,6 +7,12 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\NewsController;
+use App\Http\Controllers\CommentController;
+use App\Http\Controllers\ApplicationController;
+
+
+
 
 
 // Trang mặc định → về Home (ai cũng vào được)
@@ -16,7 +22,13 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/job', [JobController::class, 'index'])->name('job.index');
 // Route::get('/show', [ShowController::class, 'index'])->name('show.index');
 Route::get('/jobs/{id}', [ShowController::class, 'show'])->name('jobs.show');
-
+Route::middleware(['auth'])->group(function () {
+    Route::post('/posts/{post}/comments', [CommentController::class, 'store'])->name('comments.store');
+});
+Route::middleware('auth')->group(function () {
+    Route::post('/comment/{comment}/like', [CommentController::class, 'like'])->name('comments.like');
+    Route::post('/comment/{comment}/reply', [CommentController::class, 'reply'])->name('comments.reply');
+});
 
 // Auth
 Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
@@ -40,9 +52,38 @@ Route::middleware('auth')->group(function () {
 // Trang hồ sơ cá nhân để apply
 // Route::middleware('auth')->get('/profile/apply/{id}', [ProfileController::class, 'apply'])->name('profile.apply');
 // Hiển thị form apply (chỉ cho user đã đăng nhập)
-Route::middleware('auth')->get('/profile/apply/{id}', [ProfileController::class, 'apply'])
-    ->name('profile.apply');
+Route::middleware('auth')->group(function() {
+    Route::get('/profile/apply/{id}', [ProfileController::class, 'apply'])
+         ->name('profile.apply');
 
-// Xử lý submit apply (POST, cũng yêu cầu đăng nhập)
-Route::middleware('auth')->post('/profile/apply/{id}', [ProfileController::class, 'store'])
-    ->name('profile.apply.store');
+    Route::post('/profile/apply/{id}', [ProfileController::class, 'storeApply'])
+         ->name('profile.apply.store');
+});
+Route::middleware('auth')->get('/profile', [ProfileController::class, 'index'])->name('profile.index');
+Route::middleware('auth')->put('/profile/update/{id}', [ProfileController::class, 'update'])->name('profile.update');
+Route::get('/gioi-thieu', function () {
+    return view('about'); // view about.blade.php
+})->name('about');
+
+Route::get('/tin-tuc', [NewsController::class, 'news'])->name('news');
+Route::get('/su-kien', [NewsController::class, 'events'])->name('events');
+
+Route::middleware('auth')->group(function() {
+    // Quản lý hồ sơ ứng tuyển
+    Route::get('/admin/applications', [AdminController::class, 'applications'])->name('admin.applications');
+    Route::get('/admin/applications/{id}', [AdminController::class, 'applicationDetail'])->name('admin.application.detail');
+    Route::post('/admin/applications/{id}/update-status', [AdminController::class, 'updateApplicationStatus'])->name('admin.application.updateStatus');
+    Route::get('/admin/news', [AdminController::class, 'newsIndex'])->name('admin.news.index');
+
+    Route::get('/admin/news', [AdminController::class, 'newsIndex'])->name('admin.news.index');
+    Route::get('/admin/news/create', [AdminController::class, 'newsCreate'])->name('admin.news.create');   
+    Route::post('/admin/news', [AdminController::class, 'newsStore'])->name('admin.news.store');          
+    Route::get('/admin/news/{id}/edit', [AdminController::class, 'newsEdit'])->name('admin.news.edit');   
+    Route::put('/admin/news/{id}', [AdminController::class, 'newsUpdate'])->name('admin.news.update');   
+    Route::delete('/admin/news/{id}', [AdminController::class, 'newsDestroy'])->name('admin.news.destroy'); 
+    Route::get('/admin/comments', [AdminController::class, 'commentsIndex'])->name('admin.comments.index');
+    Route::delete('/admin/comments/{id}', [AdminController::class, 'commentsDestroy'])->name('admin.comments.destroy');
+
+});
+Route::get('/account/logout', [AuthController::class, 'logout'])->name('logout');
+Route::get('/jobs/filter-deadline', [JobController::class, 'filterByDeadline'])->name('jobs.filter.deadline');

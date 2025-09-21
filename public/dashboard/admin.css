@@ -610,3 +610,42 @@ li {
 		width: 100%;
 	}
 }
+.action-group {
+  display: flex;       
+  gap: 6px;           
+  align-items: center; 
+}
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  margin: 0 3px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+
+.btn-edit {
+  border-color: #f1c40f;
+  color: #f1c40f;
+  background: #fff;
+}
+.btn-edit:hover {
+  background: #f1c40f;
+  color: #fff;
+}
+
+.btn-delete {
+  border-color: #e74c3c;
+  color: #e74c3c;
+  background: #fff;
+}
+.btn-delete:hover {
+  background: #e74c3c;
+  color: #fff;
+}

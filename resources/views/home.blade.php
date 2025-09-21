@@ -3,73 +3,88 @@
 @section('title', 'FPT Software Career')
 
 @section('content')
-<!-- Banner -->
 <div class="banner">
-    <div class="banner-overlay"></div>
-    <div class="banner-content">
-        <h1>Khai phóng sự nghiệp</h1>
-        <p>cùng chúng tôi</p>
+    <video autoplay muted loop playsinline class="banner-video">
+      <source src="https://res.cloudinary.com/dumvx2lsj/video/upload/v1755831998/video1_zvxgkw.mp4" type="video/mp4">
+      Trình duyệt của bạn không hỗ trợ video.
+    </video>
 
-        <div class="search-box">
-            <select>
-                <option>Ngành nghề</option>
-            </select>
-            <select>
-                <option>Khu vực</option>
-            </select>
-            <input type="text" placeholder="Vị trí, chức danh...">
-            <button>
-                <svg xmlns="http://www.w3.org/2000/svg" class="icon" fill="none" viewBox="0 0 24 24"
-                     stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                     d="M21 21l-4-4m0 0A7 7 0 1110 3a7 7 0 017 7z"/></svg>
-                Tìm kiếm
-            </button>
-        </div>
+    <div class="banner-overlay"></div>
+
+    <div class="banner-content">
+      <h1>Khai phóng sự nghiệp</h1>
+      <p>cùng chúng tôi</p>
+
+      <form action="{{ route('home') }}" method="GET" class="search-box d-flex flex-wrap gap-2">
+        
+        <select name="job_category_id">
+          <option value="">Ngành nghề</option>
+          @foreach($industries as $id => $name)
+              <option value="{{ $id }}" {{ request('job_category_id') == $id ? 'selected' : '' }}>
+                  {{ $name }}
+              </option>
+          @endforeach
+        </select>
+
+        <select name="location">
+          <option value="">Khu vực</option>
+          @foreach($locations as $location)
+              <option value="{{ $location }}" {{ request('location') == $location ? 'selected' : '' }}>
+                  {{ $location }}
+              </option>
+          @endforeach
+        </select>
+
+        <input type="text" name="title" placeholder="Vị trí, chức danh..." value="{{ request('title') }}">
+
+        <button type="submit">
+          🔍 Tìm kiếm
+        </button>
+
+        <a href="{{ route('home') }}" class="btn-reset">Xóa</a>
+      </form>
     </div>
 </div>
-
 <div class="job-section">
-<h1 class="job-title">Cơ hội nghề nghiệp</h1>
-  <div class="job-list">
+    <img src="https://res.cloudinary.com/dumvx2lsj/image/upload/v1755698189/fpt-right-element1_bn4dxg.png" 
+         alt="Left Decor" class="decor-left d-none d-lg-block">
+    <img src="https://res.cloudinary.com/dumvx2lsj/image/upload/v1755698197/2_os2iu6.png" 
+         alt="Right Decor" class="decor-right d-none d-lg-block">
+
+    <h1 class="job-title">Cơ hội nghề nghiệp</h1>
+
+    <div class="job-list">
         @forelse($jobs as $job)
             <div class="job-card mb-3 p-3 border rounded shadow-sm">
                 <h5>
-                    <a href="{{ route('jobs.show', $job->id) }}" class="text-decoration-none">
-                    {{ $job->title }}
-                </a>
-                <span class="job-icon">⚡</span>
+                    <a href="{{ route('jobs.show', $job->id) }}" class="text-decoration-none">{{ $job->title }}</a>
+                    <span class="job-icon">⚡</span>
                 </h5>
 
-                <small class="text-muted">
-                    Thời vụ | {{ $job->location }}
-                </small><br>
+                <small class="text-muted">Thời vụ | {{ $job->location }}</small><br>
 
-                <span class="job-deadline">
-                    Thời hạn: {{ \Carbon\Carbon::parse($job->deadline)->format('d/m/Y') }}
-                </span>
+                @if($job->deadline)
+                    <span class="job-deadline">
+                        Thời hạn: {{ \Carbon\Carbon::parse($job->deadline)->format('d/m/Y') }}
+                    </span>
+                @endif
 
-                <span class="divider "></span>
+                <span class="divider"></span>
 
                 <div class="job-footer d-flex justify-content-between align-items-center">
                     <span class="job-salary">
                         @if($job->salary)
-                            {{ $job->salary }}
+                            {{ number_format($job->salary, 3, ',', '.') }} VND
                         @else
                             Lương thỏa thuận
                         @endif
                     </span>
 
-                     @auth
-        <!-- Nếu đã đăng nhập -->
-        <a href="{{ route('profile.apply', $job->id) }}" class="btn btn-primary apply-btn">
-            Ứng tuyển
-        </a>
-    @else
-        <!-- Nếu chưa đăng nhập -->
-        <a href="{{ route('login') }}" class="btn btn-primary apply-btn">
-            Đăng nhập để ứng tuyển
-        </a>
-    @endauth
+                    @auth
+                        <a href="{{ route('profile.apply', $job->id) }}" class="apply-btn">Ứng tuyển</a>
+                    @else
+                        <a href="{{ route('login') }}" class="apply-btn">Đăng nhập</a>
+                    @endauth
                 </div>
             </div>
         @empty
@@ -77,27 +92,29 @@
         @endforelse
     </div>
 </div>
+
+
 <section class="features-section">
   <h2 class="features-title">Lựa chọn FPT </h2>
   <div class="features-list">
     <!-- Card 1 -->
     <div class="feature-card feature-blue">
       <div class="feature-content">
-        <h3>Quyền lợi<br><span>Vượt trội</span></h3>
+        <h3>Quyền lợi<br><span class="highlight">Vượt trội</span></h3>
         <p>Nơi mỗi cá nhân luôn được đầu tư phát triển với các chương trình đào tạo bài bản, lộ trình tiến rõ ràng cùng thu nhập cạnh tranh và chế độ đãi ngộ toàn diện.</p>
       </div>
     </div>
     <!-- Card 2 -->
     <div class="feature-card feature-orange">
       <div class="feature-content">
-        <h3>Công nghệ<br><span>Tiên phong</span></h3>
+        <h3>Công nghệ<br><span class="highlight1">Tiên phong</span></h3>
         <p>Gia nhập hệ sinh thái công nghệ hiện đại, nơi bạn được làm việc với giải pháp tiên tiến và cùng kiến tạo nền tảng kết nối không giới hạn.</p>
       </div>
     </div>
     <!-- Card 3 -->
     <div class="feature-card feature-green">
       <div class="feature-content">
-        <h3>Làm hết sức<br><span>Chơi hết mình</span></h3>
+        <h3>Làm hết sức<br><span class="highlight2">Chơi hết mình</span></h3>
         <p>Hòa mình vào môi trường trẻ trung, sáng tạo – nơi bạn phát huy giá trị cá nhân và kết nối đồng đội qua những hoạt động văn hóa đầy màu sắc và niềm vui.</p>
       </div>
     </div>
@@ -117,10 +134,10 @@
       <span class="highlight">Hành trình kết nối & Kiến tạo</span> tương lai
     </h2>
     <p>
-      Là nhà cung cấp dịch vụ Internet, Truyền hình, giải pháp Nhà thông minh và các dịch vụ gia tăng
-      trên nền tảng Internet hàng đầu trong khu vực. FPT Telecom tự hào mang đến dịch vụ kết nối cho
-      hàng triệu khách hàng cá nhân, hộ gia đình và doanh nghiệp. Tiên phong trở thành Nhà cung cấp
-      dịch vụ số có trải nghiệm khách hàng vượt trội, tốt nhất tại Việt Nam.
+      Tại FPT, mỗi cơ hội nghề nghiệp là một hành trình để bạn phát triển bản thân,
+       kết nối cùng đồng đội và tạo ra những giá trị công nghệ tiên phong.Đó là hành trình để bạn được thử thách, học hỏi và 
+       phát triển bản thân trong môi trường năng động, sáng tạo và tràn đầy nhiệt huyết.
+      Gia nhập chúng tôi, bạn sẽ không chỉ xây dựng sự nghiệp mà còn cùng FPT kiến tạo một tương lai bền vững và đột phá.
     </p>
     <div class="hero-buttons">
       <a href="#" class="btn">Về chúng tôi</a>
@@ -134,8 +151,8 @@
   <div class="stats-container">
     <div class="stat-item">
       <h1>10K</h1>
-      <h4>Nhân sự</h4>
-      <p>Tận tâm, chuyên nghiệp, sẵn sàng mang đến dịch vụ tốt nhất.</p>
+      <h4>Vị trí</h4>
+      <p>Tận tâm, chuyên nghiệp, sẵn sàng mang đến công việc tốt nhất.</p>
     </div>
     <div class="stat-item">
       <h1>15K Tỷ</h1>
@@ -145,12 +162,12 @@
     <div class="stat-item">
       <h1>63</h1>
       <h4>Tỉnh thành</h4>
-      <p>Mạng lưới phủ sóng lớn, mang sản phẩm dịch vụ đến mọi miền đất nước.</p>
+      <p>Mạng lưới phủ sóng lớn, mang công việc đến mọi người trên khắp các tình thành.</p>
     </div>
     <div class="stat-item">
-      <h1>Top 1</h1>
+      <h1>Top 2</h1>
       <h4>Employer of Choice</h4>
-      <p>Nhà tuyển dụng được yêu thích nhất ngành Viễn thông.</p>
+      <p>Nhà tuyển dụng được yêu thích nhất ngành Tuyển dụng.</p>
     </div>
   </div>
 </section>
@@ -189,22 +206,23 @@
 
 
 
+<!-- Foxer Section -->
 <section class="foxer-section">
   <div class="foxer-header">
     <h2>Tự hào là FOXer</h2>
     <p>Luôn tiên phong và sáng tạo cho sứ mệnh kết nối yêu thương!</p>
   </div>
 
+  <!-- Swiper Container -->
   <div class="swiper foxer-swiper">
     <div class="swiper-wrapper">
-
       <!-- Card 1 -->
       <div class="swiper-slide">
         <div class="foxer-card blue">
-          <img src="https://res.cloudinary.com/dumvx2lsj/image/upload/v1754574797/13_iuyjhm.png" alt="Nhiệt Huyết">
+          <img src="https://res.cloudinary.com/dumvx2lsj/image/upload/v1755834244/%E1%BA%A3nh_1_ej4ts5.png" alt="Nhiệt Huyết">
           <div class="card-content">
             <h3>Nhiệt Huyết</h3>
-            <p>Mỗi ngày đi làm đều có chuyện để kể, team thì máu lửa, thẳng thắn, vui hết mình – không mang việc, chỉ mang tình.</p>
+            <p>Team máu lửa, thẳng thắn, vui hết mình.</p>
             <span class="name">Nguyễn Trần Đăng Khoa</span>
             <span class="position">Chuyên Viên PR</span>
           </div>
@@ -217,7 +235,7 @@
           <img src="https://res.cloudinary.com/demo/image/upload/sample.jpg" alt="Tận Tâm">
           <div class="card-content">
             <h3>Tận Tâm</h3>
-            <p>Mình làm đúng điều mình tin “luôn sẵn sàng khi khách hàng cần”. Mỗi lần vượt chỉ tiêu, mỗi lời cảm ơn là dấu mốc cho thấy mình đi đúng hướng.</p>
+            <p>Luôn sẵn sàng khi khách hàng cần.</p>
             <span class="name">Đỗ Duy Khánh</span>
             <span class="position">Trưởng nhóm Kinh doanh</span>
           </div>
@@ -230,16 +248,82 @@
           <img src="https://res.cloudinary.com/demo/image/upload/sample.jpg" alt="Trưởng Thành">
           <div class="card-content">
             <h3>Trưởng Thành</h3>
-            <p>Nơi mình luôn được trao thử thách đúng lúc để vượt giới hạn, phát triển kỹ năng và trưởng thành nhanh hơn mỗi ngày.</p>
+            <p>Được trao thử thách đúng lúc để vượt giới hạn.</p>
             <span class="name">Nguyễn Thu Ngân</span>
             <span class="position">Chuyên viên Phân tích dữ liệu</span>
           </div>
         </div>
       </div>
 
+      <!-- Card 4 -->
+      <div class="swiper-slide">
+        <div class="foxer-card blue">
+          <img src="https://res.cloudinary.com/demo/image/upload/sample.jpg" alt="Sáng Tạo">
+          <div class="card-content">
+            <h3>Sáng Tạo</h3>
+            <p>Ý tưởng mới luôn được khuyến khích và áp dụng.</p>
+            <span class="name">Trần Văn Anh</span>
+            <span class="position">Designer</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 5 -->
+      <div class="swiper-slide">
+        <div class="foxer-card orange">
+          <img src="https://res.cloudinary.com/demo/image/upload/sample.jpg" alt="Chuyên Nghiệp">
+          <div class="card-content">
+            <h3>Chuyên Nghiệp</h3>
+            <p>Làm việc đúng deadline, chất lượng vượt mong đợi.</p>
+            <span class="name">Lê Thị Mai</span>
+            <span class="position">Marketing</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="swiper-slide">
+        <div class="foxer-card orange">
+          <img src="https://res.cloudinary.com/demo/image/upload/sample.jpg" alt="Chuyên Nghiệp">
+          <div class="card-content">
+            <h3>Chuyên Nghiệp</h3>
+            <p>Làm việc đúng deadline, chất lượng vượt mong đợi.</p>
+            <span class="name">Lê Thị Mai</span>
+            <span class="position">Marketing</span>
+          </div>
+        </div>
+      </div>
     </div>
+
+    
+
+    <!-- Pagination (nếu muốn) -->
+    <!-- <div class="swiper-pagination"></div> -->
   </div>
 </section>
+
+<!-- Swiper JS -->
+<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+<script>
+ const swiper = new Swiper('.foxer-swiper', {
+  slidesPerView: 3,
+  spaceBetween: 10,
+  loop: true,
+  autoplay: {
+    delay: 2000,
+    disableOnInteraction: false,
+  },
+  breakpoints: {
+    0: { slidesPerView: 1, spaceBetween: 10 },
+    768: { slidesPerView: 2, spaceBetween: 10 },
+    1024: { slidesPerView: 3, spaceBetween: 10 },
+  },
+  pagination: {
+    el: '.swiper-pagination',
+    clickable: true,
+  },
+});
+
+</script>
 
 
 

@@ -1,0 +1,221 @@
+.news-banner {
+    background-image: url('https://res.cloudinary.com/dumvx2lsj/image/upload/v1755158462/bannerchitiet_mo4rlb.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* 🔹 đẩy nội dung sang trái */
+    position: relative;
+    color: white;
+    text-align: left; /* 🔹 căn chữ sang trái */
+    padding-left: 80px; /* 🔹 khoảng cách lề trái */
+}
+
+.news-banner .overlay {
+    background: rgba(0, 0, 0, 0.4);
+    padding: 30px 40px;
+    border-radius: 10px;
+    max-width: 500px; /* tránh chữ trải quá rộng */
+}
+
+.news-banner h2 {
+    font-size: 36px;
+    margin-bottom: 10px;
+}
+
+.news-banner p {
+    font-size: 18px;
+}
+
+
+
+/* Danh sách tin tức */
+.news-section {
+    padding: 40px 20px;
+}
+.news-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+.news-card {
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+    cursor: pointer;
+}
+.news-card:hover {
+    transform: translateY(-5px);
+}
+.news-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+.news-content {
+    padding: 15px;
+}
+.news-content h3 {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: #222;
+    line-height: 1.4;
+}
+.news-content .meta {
+    font-size: 0.9rem;
+    color: #666;
+}
+.container-news {
+    display: grid;
+    grid-template-columns: 2fr 1fr; /* trái rộng hơn phải */
+    gap: 20px;
+    margin: 30px auto;
+    max-width: 1200px;
+}
+
+/* Cột phải */
+.news-right {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+
+/* Cột trái */
+.news-left .section-title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.section-subtitle {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.news-card {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+}
+
+.news-card:hover {
+    transform: translateY(-5px);
+}
+
+.news-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.news-info {
+    padding: 15px;
+}
+
+.news-info .tag {
+    font-size: 12px;
+    color: #007bff;
+    font-weight: bold;
+    margin-bottom: 6px;
+    display: inline-block;
+}
+
+.news-info h3 {
+    font-size: 16px;
+    margin: 8px 0;
+    color: #333;
+}
+
+.news-info .date {
+    font-size: 13px;
+    color: #888;
+}
+
+/* Cột phải */
+.news-right {
+    background: #fff;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.event-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.event-list li {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    gap: 10px;
+}
+
+.event-list li img {
+    width: 60px;
+    height: 60px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.event-list li p {
+    font-size: 14px;
+    margin: 0;
+    color: #333;
+    font-weight: 500;
+}
+
+.event-list li span {
+    font-size: 12px;
+    color: #888;
+}
+
+.pagination {
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.pagination .page-item {
+    margin: 0 4px;
+}
+
+.pagination .page-link {
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    line-height: 38px;
+    text-align: center;
+    font-weight: 500;
+    color: #333;
+    border: 1px solid #ddd;
+    background-color: #fff;
+    transition: all 0.3s ease;
+}
+
+.pagination .page-link:hover {
+    background-color: #007bff;
+    color: #fff;
+    border-color: #007bff;
+}
+
+.pagination .active .page-link {
+    background-color: #007bff;
+    border-color: #007bff;
+    color: #fff;
+}
