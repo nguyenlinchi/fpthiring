@@ -12,6 +12,7 @@
     <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="stylesheet" href="{{ asset('dashboard/applications.css') }}">
+    <link rel="stylesheet" href="{{ asset('dashboard/show.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
     <style>
@@ -23,8 +24,8 @@
 </head>
 <body>
     <section id="sidebar">
-        <a href="#" class="brand" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
-            <img src="front/img/logohandmade.jpg"alt="Logo Handmade" class="responsive-logo" style="width: 80px; height: auto; border-radius: 50%; margin-bottom: 10px;">
+        <a class="brand" style="display: flex; flex-direction: column; align-items: center; text-align: center;">
+            <img src="https://res.cloudinary.com/dumvx2lsj/image/upload/v1754274553/FPT_logo_2010.svg_joiycj.png"alt="Logo Handmade" class="responsive-logo" style="width: 120px; height: 120px; border-radius: 60%; margin-bottom: 10px;margin-top: 20px;">
             <span class="text">FPT Hiring</span>
         </a>
         
@@ -42,6 +43,26 @@
             <span>Đăng bài</span>
         </a>
          </li>
+         <li class="{{ request()->is('admin/posts*') ? 'active' : '' }}">
+            <a href="{{ route('admin.posts.index') }}">
+                <i class="fa-solid fa-file-lines"></i>
+                <span>Quản lý bài đăng</span>
+            </a>
+        </li>
+
+        <li class="{{ request()->routeIs('admin.users.*') ? 'active' : '' }}">
+            <a href="{{ route('admin.users.index') }}">
+                <i class="fa-solid fa-users"></i>
+                <span>Quản lý người dùng</span>
+            </a>
+        </li>
+
+        <li class="{{ request()->routeIs('admin.categories.*') ? 'active' : '' }}">
+            <a href="{{ route('admin.categories.index') }}">
+                <i class="fa-solid fa-briefcase"></i>
+                <span>Quản lý danh mục công việc</span>
+            </a>
+        </li>
         <li class="{{ request()->is('admin/applications*') ? 'active' : '' }}">
             <a href="{{ route('admin.applications') }}">
                 <i class="fa-solid fa-bag-shopping"></i>
@@ -65,12 +86,6 @@
 
 
             <ul class="side-menu">
-             <li>
-                    <a href="#">
-                        <i class="fa-solid fa-gear"></i>
-                        <span>Cài đặt</span>
-                    </a>
-                </li>
                 <li>
                     <a href="{{ route('logout') }}">
                         <i class="fa-solid fa-right-from-bracket" style="color: red;"></i>
@@ -104,7 +119,7 @@
 				<img src="front/img/user/{{Auth::user()->avatar ?? 'defalt-avatar.jpg'}}">
 			</a> -->
             @if(Auth::check())
-                    <a href="./account/logout" class="login-panel">
+                    <a href="{{ route('logout') }}" class="login-panel">
                     <i class="fa fa-user"></i>
                         {{Auth::user()->name}} 
                         </a>

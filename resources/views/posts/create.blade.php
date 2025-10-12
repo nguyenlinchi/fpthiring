@@ -66,7 +66,7 @@
 
         {{-- Ngành công nghiệp --}}
         <div class="mb-3">
-            <label class="form-label">Ngành công nghiệp</label>
+            <label class="form-label">Giới thiệu quầy</label>
             <input type="text" name="industry" class="form-control">
         </div>
 

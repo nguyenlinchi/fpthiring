@@ -7,7 +7,7 @@
 
     <section class="banner"></section>
 
-    <section class="intro text-center py-5">
+    <section class="intro text-center py-5" id="gioi-thieu">
         <h2>Về <span>chúng tôi</span></h2>
         <p class="subtitle">Giới thiệu chung</p>
         <p class="desc">
@@ -170,7 +170,7 @@
         });
     });
 </script>
-<section class="offices py-5">
+<section class="offices py-5" id="van-phong">
     <div class="container text-center">
         <h2 class="mb-4">Tham quan văn phòng FPT</h2>
         <p class="subtitle">⭐ FPT Tour 360 ⭐</p>
@@ -181,7 +181,7 @@
 
             <!-- Carousel -->
             <div class="office-carousel" id="officeCarousel">
-                <div class="office-card">
+                <div class="office-card" style="background-color: #a4c0ebff">
                     <img src="https://res.cloudinary.com/dumvx2lsj/image/upload/v1756481593/27_visq5g.jpg" alt="FPT Tân Thuận 2">
                     <div class="office-content">
                         <h5>FPT Tp.Hồ Chí Minh</h5>
@@ -192,7 +192,7 @@
                     </div>
                 </div>
 
-                <div class="office-card">
+                <div class="office-card"style="background-color: #eed295ff">
                     <img src="https://res.cloudinary.com/dumvx2lsj/image/upload/v1756478123/3_bcnvdd.jpg" alt="Chi nhánh FPT Telecom Huế">
                     <div class="office-content">
                         <h5>FPT Hà Nội</h5>
@@ -204,7 +204,7 @@
                     </div>
                 </div>
 
-                <div class="office-card">
+                <div class="office-card"style="background-color: #9edd96ff">
                     <img src="https://res.cloudinary.com/dumvx2lsj/image/upload/v1756478278/8_a7xlq1.jpg" alt="FPT Tower">
                     <div class="office-content">
                         <h5>FPT Đà Nẵng</h5>
@@ -242,7 +242,7 @@
     });
 </script>
 
-<section class="contact py-5">
+<section class="contact py-5"id="lien-he">
     <div class="container">
         <h2 class="text-center mb-4">Liên hệ</h2>
         <p class="text-center mb-5">Hãy kết nối với chi nhánh FPT gần bạn, nơi hành trình nghề nghiệp mới đang chờ bạn bước tới!</p>
@@ -337,7 +337,7 @@
     });
 </script>
 
-<section class="faq py-5">
+<section class="faq py-5" id="cau-hoi">
   <div class="container">
     <h2 class="text-center mb-5">Câu hỏi thường gặp</h2>
     <div class="faq-content">
@@ -388,6 +388,57 @@
 </section>
 <script src="faq.js"></script>
 
+
+<button id="scrollTopBtn">
+  <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="white" viewBox="0 0 24 24">
+    <path d="M12 8l6 6H6z"/>
+  </svg>
+</button>
+<style>
+  #scrollTopBtn {
+    position: fixed;
+    bottom: 40px; 
+    right: 28px;
+    background: #f88705ff;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    z-index: 9997;
+    display: none; /* ẩn mặc định */
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+  }
+  #scrollTopBtn:hover {
+    background: #f1d42eff;
+    transform: scale(1.05);
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const scrollBtn = document.getElementById("scrollTopBtn");
+
+    // Hiện nút khi cuộn xuống 200px
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 200) {
+        scrollBtn.style.display = "flex";
+      } else {
+        scrollBtn.style.display = "none";
+      }
+    });
+
+    // Sự kiện click -> cuộn lên đầu
+    scrollBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+</script>
 
 
 @include('layout.footer')

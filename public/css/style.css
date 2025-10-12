@@ -1073,4 +1073,7 @@ a.active-link {
     color: #007bff;
     transform: scale(1.1);
 }
-
+.disabled-link {
+  color: #000; /* Màu xám nhạt */
+  text-decoration: none;
+}

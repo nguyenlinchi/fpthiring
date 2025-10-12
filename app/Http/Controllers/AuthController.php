@@ -28,6 +28,7 @@ class AuthController extends Controller
             'password' => Hash::make($request->password),
             'level'    => 0, 
         ]);
+      return redirect()->route('login')->with('success', 'Đăng ký thành công! Vui lòng đăng nhập.');
 
         Auth::login($user);
 
@@ -53,7 +54,7 @@ class AuthController extends Controller
 
             // phân luồng: admin vs user
             return $user->level == 1 
-                ? redirect()->route('admin.dashboard')
+                ? redirect()->route('admin.show')
                 : redirect()->route('home');
         }
 

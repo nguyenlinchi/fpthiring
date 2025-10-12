@@ -10,9 +10,10 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\NewsController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\ApplicationController;
-
-
-
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\JobCategoryController;
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\ChatController;
 
 
 // Trang mặc định → về Home (ai cũng vào được)
@@ -40,9 +41,14 @@ Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
 // User (phải login mới vào được)
 Route::middleware('auth')->group(function () {
     // Admin (login + kiểm tra role trong controller)
-    Route::get('/admin/dashboard', [AdminController::class, 'index'])->name('admin.dashboard');
-    Route::get('/admin/show', [AdminController::class, 'show'])->name('admin.show');
+    // Admin Dashboard - gọi AdminController
+    // Route::get('/admin/dashboard', [AdminController::class, 'index'])->name('admin.dashboard');
+    Route::get('/admin/show', [AdminController::class, 'index'])->name('admin.show'); // CÙNG method index()
 
+    Route::get('/admin/posts', [PostController::class, 'index'])->name('admin.posts.index');
+    Route::get('/admin/posts/{id}', [PostController::class, 'show'])->name('admin.posts.show');
+    Route::get('/admin/posts/{id}/edit', [PostController::class, 'edit'])->name('admin.posts.edit');
+    Route::put('/admin/posts/{id}', [PostController::class, 'update'])->name('admin.posts.update');
     // Bài đăng
     Route::get('/post/create', [PostController::class, 'create'])->name('post.create');
     Route::post('/post/store', [PostController::class, 'store'])->name('post.store');
@@ -60,6 +66,7 @@ Route::middleware('auth')->group(function() {
          ->name('profile.apply.store');
 });
 Route::middleware('auth')->get('/profile', [ProfileController::class, 'index'])->name('profile.index');
+Route::post('/profile', [ProfileController::class, 'store'])->name('profile.store');
 Route::middleware('auth')->put('/profile/update/{id}', [ProfileController::class, 'update'])->name('profile.update');
 Route::get('/gioi-thieu', function () {
     return view('about'); // view about.blade.php
@@ -85,5 +92,38 @@ Route::middleware('auth')->group(function() {
     Route::delete('/admin/comments/{id}', [AdminController::class, 'commentsDestroy'])->name('admin.comments.destroy');
 
 });
+
+// Trang quản lý bài đăng (admin)
+Route::get('/admin/posts', [PostController::class, 'adminIndex'])->name('admin.posts.index');
+Route::get('/admin/posts/{id}/edit', [PostController::class, 'edit'])->name('post.edit');
+Route::put('/admin/posts/{id}', [PostController::class, 'update'])->name('post.update');
+Route::delete('/admin/posts/{id}', [PostController::class, 'destroy'])->name('post.destroy');
+
+// Quản lý người dùng
+Route::prefix('admin/users')->name('admin.users.')->group(function () {
+    Route::get('/', [UserController::class, 'index'])->name('index');
+    Route::get('/create', [UserController::class, 'create'])->name('create');
+    Route::post('/', [UserController::class, 'store'])->name('store');
+    Route::get('/{user}/edit', [UserController::class, 'edit'])->name('edit');
+    Route::put('/{user}', [UserController::class, 'update'])->name('update');
+    Route::delete('/{user}', [UserController::class, 'destroy'])->name('destroy');
+    Route::patch('/{user}/toggle-status', [UserController::class, 'toggleStatus'])->name('toggleStatus');
+});
+
+// Quản lý danh mục công việc
+Route::prefix('admin/categories')->name('admin.categories.')->group(function () {
+    Route::get('/', [JobCategoryController::class, 'index'])->name('index');
+    Route::get('/create', [JobCategoryController::class, 'create'])->name('create');
+    Route::post('/', [JobCategoryController::class, 'store'])->name('store');
+    Route::get('/{category}/edit', [JobCategoryController::class, 'edit'])->name('edit');
+    Route::put('/{category}', [JobCategoryController::class, 'update'])->name('update');
+    Route::delete('/{category}', [JobCategoryController::class, 'destroy'])->name('destroy');
+});
+
+
 Route::get('/account/logout', [AuthController::class, 'logout'])->name('logout');
 Route::get('/jobs/filter-deadline', [JobController::class, 'filterByDeadline'])->name('jobs.filter.deadline');
+
+Route::view('/chatbot', 'chatbot');          // trang chat UI
+Route::post('/chat', [ChatController::class, 'chat']); // API POST
+Route::post('/chat', [ChatController::class, 'chat'])->name('chat');

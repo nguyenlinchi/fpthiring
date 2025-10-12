@@ -109,5 +109,58 @@
         </div>
     </div>
 </div>
+
+<button id="scrollTopBtn">
+  <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" fill="white" viewBox="0 0 24 24">
+    <path d="M12 8l6 6H6z"/>
+  </svg>
+</button>
+
+
+<style>
+  #scrollTopBtn {
+    position: fixed;
+    bottom: 40px; 
+    right: 28px;
+    background: #f88705ff;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    z-index: 9997;
+    display: none; /* ẩn mặc định */
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+  }
+  #scrollTopBtn:hover {
+    background: #f1d42eff;
+    transform: scale(1.05);
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const scrollBtn = document.getElementById("scrollTopBtn");
+
+    // Hiện nút khi cuộn xuống 200px
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 200) {
+        scrollBtn.style.display = "flex";
+      } else {
+        scrollBtn.style.display = "none";
+      }
+    });
+
+    // Sự kiện click -> cuộn lên đầu
+    scrollBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  });
+</script>
 @include('layout.footer')
 @endsection

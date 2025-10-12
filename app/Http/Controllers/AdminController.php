@@ -12,33 +12,58 @@ use App\Models\Comment;
 class AdminController extends Controller
 {
     // Dashboard admin
-public function index()
-    {
-        $user = Auth::user();
-
-        // Kiểm tra quyền admin
-        if (!$user || $user->level != 1) {
-            return redirect()->route('home');
-        }
-
-        // Đếm số lượng từ database
-        $postsCount = Post::count();
-        $applicationsCount = Application::count();
-        $newsCount = News::count();
-        $commentsCount = Comment::count();
-
-        // Lấy danh sách 5 bài đăng mới nhất
-        $posts = Post::orderBy('created_at', 'desc')->take(5)->get();
-
-        // Trả dữ liệu về view
-        return view('admin.dashboard', compact(
-            'postsCount',
-            'applicationsCount',
-            'newsCount',
-            'commentsCount',
-            'posts'
-        ));
+ public function index()
+{
+    $user = Auth::user();
+    if (!$user || $user->level != 1) {
+        return redirect()->route('home');
     }
+
+    // Thống kê tổng
+    $postsCount = Post::count();
+    $applicationsCount = Application::count();
+    $newsCount = News::count();
+    $commentsCount = Comment::count();
+
+    // Thống kê hôm nay
+    $today = now()->format('Y-m-d');
+    $todayPosts = Post::whereDate('created_at', $today)->count();
+    $todayApplications = Application::whereDate('created_at', $today)->count();
+    $todayNews = News::whereDate('created_at', $today)->count();
+    $todayComments = Comment::whereDate('created_at', $today)->count();
+
+    // Bài đăng gần đây
+    $recentPosts = Post::latest()->take(5)->get();
+
+    // Thống kê bài đăng 7 ngày gần nhất
+    $postStats = [];
+    $dateLabels = [];
+    
+    for ($i = 6; $i >= 0; $i--) {
+        $date = now()->subDays($i);
+        $dateFormatted = $date->format('Y-m-d');
+        $dayLabel = $date->format('d/m'); // Định dạng ngày/tháng
+        
+        $postCount = Post::whereDate('created_at', $dateFormatted)->count();
+        
+        $postStats[] = $postCount;
+        $dateLabels[] = $dayLabel;
+    }
+
+    return view('admin.show', compact(
+        'postsCount',
+        'applicationsCount',
+        'newsCount',
+        'commentsCount',
+        'todayPosts',
+        'todayApplications',
+        'todayNews',
+        'todayComments',
+        'recentPosts',
+        'postStats',
+        'dateLabels'
+    ));
+}
 
 
     // Thống kê bài đăng
@@ -152,39 +177,39 @@ public function index()
             // xóa bản ghi
         }
         public function commentsIndex(Request $request)
-{
-    $user = Auth::user();
+        {
+            $user = Auth::user();
 
-    // chỉ admin (level = 1) mới được truy cập
-    if (!$user || $user->level != 1) {
-        return redirect()->route('home')->with('error', 'Bạn không có quyền truy cập');
-    }
+            // chỉ admin (level = 1) mới được truy cập
+            if (!$user || $user->level != 1) {
+                return redirect()->route('home')->with('error', 'Bạn không có quyền truy cập');
+            }
 
-    $query = Comment::query();
+            $query = Comment::query();
 
-    // tìm kiếm theo nội dung hoặc user_id
-    if ($request->filled('search')) {
-        $search = $request->search;
-        $query->where('content', 'like', "%$search%")
-              ->orWhere('user_id', $search);
-    }
+            // tìm kiếm theo nội dung hoặc user_id
+            if ($request->filled('search')) {
+                $search = $request->search;
+                $query->where('content', 'like', "%$search%")
+                    ->orWhere('user_id', $search);
+            }
 
-    $comments = $query->orderBy('created_at', 'desc')->paginate(10);
+            $comments = $query->orderBy('created_at', 'desc')->paginate(10);
 
-    return view('admin.comments.index', compact('comments'));
-}
-public function commentsDestroy($id)
-{
-    $user = Auth::user();
-    if (!$user || $user->level != 1) {
-        return redirect()->route('home')->with('error', 'Bạn không có quyền');
-    }
+            return view('admin.comments.index', compact('comments'));
+        }
+        public function commentsDestroy($id)
+        {
+            $user = Auth::user();
+            if (!$user || $user->level != 1) {
+                return redirect()->route('home')->with('error', 'Bạn không có quyền');
+            }
 
-    $comment = Comment::findOrFail($id);
-    $comment->delete();
+            $comment = Comment::findOrFail($id);
+            $comment->delete();
 
-    return redirect()->route('admin.comments.index')->with('success', 'Đã xóa bình luận');
-}
+            return redirect()->route('admin.comments.index')->with('success', 'Đã xóa bình luận');
+        }
 
 
 }

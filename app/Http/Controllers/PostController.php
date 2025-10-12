@@ -9,6 +9,12 @@ use Illuminate\Support\Facades\Auth;
 
 class PostController extends Controller
 {
+
+    public function adminIndex()
+    {
+        $posts = Post::orderBy('created_at', 'desc')->paginate(6);
+        return view('admin.posts.index', compact('posts'));
+    }
     // Hiển thị form đăng bài
     public function create()
     {
@@ -84,5 +90,12 @@ class PostController extends Controller
         $post->update($request->all());
 
         return redirect()->route('admin.show')->with('success', 'Cập nhật bài đăng thành công!');
+    }
+    // Xóa bài đăng
+    public function destroy($id)
+    {
+        $post = Post::findOrFail($id);
+        $post->delete();
+        return redirect()->route('admin.posts.index')->with('success', 'Xóa bài đăng thành công!');
     }
 }

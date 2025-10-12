@@ -16,10 +16,11 @@
 
 /* Job Title */
 .job-title {
-    font-size: 35px;
+    font-size: 38px;
     font-weight: bold;
     margin:auto;
     text-align: left; 
+    color: #f18508;
 
 }
 
@@ -241,3 +242,11 @@
 .star-rating .star.selected {
     color: gold; 
 }
+.job-requirements {
+  margin-top: 20px; /* cách phần trên 20px */
+}
+.job-benefits {
+  margin-top: 20px; /* cách phần trên 20px */
+}
+
+

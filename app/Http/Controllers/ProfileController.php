@@ -29,6 +29,32 @@ class ProfileController extends Controller
         return view('profile.apply', compact('user', 'job'));
     }
 
+    // Lưu hồ sơ mới
+    public function store(Request $request)
+    {
+        $request->validate([
+            'first_name' => 'required|string|max:100',
+            'last_name'  => 'required|string|max:100',
+            'birth_date' => 'nullable|date',
+            'phone'      => 'nullable|string|max:20',
+            'address'    => 'nullable|string|max:255',
+            'avatar'     => 'nullable|image|mimes:jpg,png,jpeg|max:2048',
+        ]);
+
+        $data = $request->only(['first_name','last_name','birth_date','phone','address']);
+        $data['user_id'] = Auth::id();
+
+        // Upload avatar nếu có
+        if ($request->hasFile('avatar')) {
+            $path = $request->file('avatar')->store('avatars', 'public');
+            $data['avatar'] = $path;
+        }
+
+        Application::create($data);
+
+        return redirect()->back()->with('success', 'Hồ sơ đã được tạo thành công!');
+    }
+
     // Lưu hồ sơ ứng tuyển
     public function storeApply(Request $request, $id)
     {

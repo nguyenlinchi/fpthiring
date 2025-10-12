@@ -25,9 +25,9 @@ class Post extends Model {
         'status'
     ];
 
-    public function employer() {
-        return $this->belongsTo(User::class, 'employer_id');
-    }
+    public function user() {
+    return $this->belongsTo(User::class, 'user_id');
+}
 
     public function category() {
         return $this->belongsTo(JobCategory::class, 'job_category_id');
